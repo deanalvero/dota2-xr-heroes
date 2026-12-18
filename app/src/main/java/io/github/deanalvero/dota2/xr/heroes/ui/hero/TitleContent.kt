@@ -7,7 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.xr.compose.platform.LocalHasXrSpatialFeature
+import androidx.xr.compose.platform.LocalSpatialConfiguration
 import io.github.deanalvero.dota2.xr.heroes.data.model.Hero
 import io.github.deanalvero.dota2.xr.heroes.ui.FullSpaceModeIconButton
 
@@ -21,7 +21,7 @@ fun TitleContent(hero: Hero, modifier: Modifier = Modifier, onRequestFullSpaceMo
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(text = hero.nameLoc, style = MaterialTheme.typography.displayLarge)
-            if (onRequestFullSpaceMode != null && LocalHasXrSpatialFeature.current) {
+            if (onRequestFullSpaceMode != null && LocalSpatialConfiguration.current.hasXrSpatialFeature) {
                 FullSpaceModeIconButton(
                     onClick = onRequestFullSpaceMode,
                 )

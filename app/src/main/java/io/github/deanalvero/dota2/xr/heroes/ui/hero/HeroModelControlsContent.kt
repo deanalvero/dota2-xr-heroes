@@ -13,78 +13,78 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+private val PositionRange = -0.8f..0.8f
+private val RotationRange = 0f..360f
+
 @Composable
 fun HeroModelControlsContent(
-    x: Float,
-    onXChange: (Float) -> Unit,
-    y: Float,
-    onYChange: (Float) -> Unit,
-    z: Float,
-    onZChange: (Float) -> Unit,
-    pitch: Float,
-    onPitchChange: (Float) -> Unit,
-    yaw: Float,
-    onYawChange: (Float) -> Unit,
-    roll: Float,
-    onRollChange: (Float) -> Unit,
+    transform: HeroModelTransform,
+    onTransformChange: (HeroModelTransform) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = Modifier.padding(16.dp),
+        modifier = modifier.padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(
-            modifier = Modifier.padding(4.dp).weight(1f),
+            modifier = Modifier
+                .padding(4.dp)
+                .weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(text = "Position", style = MaterialTheme.typography.titleLarge)
             Spacer(modifier = Modifier.height(4.dp))
 
-            Text("X: $x")
+            Text("X: ${transform.x}")
             Slider(
-                value = x,
-                onValueChange = onXChange,
-                valueRange = -0.8f..0.8f
+                value = transform.x,
+                onValueChange = { onTransformChange(transform.copy(x = it)) },
+                valueRange = PositionRange
             )
 
-            Text("Y: $y")
+            Text("Y: ${transform.y}")
             Slider(
-                value = y,
-                onValueChange = onYChange,
-                valueRange = -0.8f..0.8f
+                value = transform.y,
+                onValueChange = { onTransformChange(transform.copy(y = it)) },
+                valueRange = PositionRange
             )
-            Text("Z: $z")
+
+            Text("Z: ${transform.z}")
             Slider(
-                value = z,
-                onValueChange = onZChange,
-                valueRange = -0.8f..0.8f
+                value = transform.z,
+                onValueChange = { onTransformChange(transform.copy(z = it)) },
+                valueRange = PositionRange
             )
         }
 
         Column(
-            modifier = Modifier.padding(4.dp).weight(1f),
+            modifier = Modifier
+                .padding(4.dp)
+                .weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(text = "Orientation", style = MaterialTheme.typography.titleLarge)
             Spacer(modifier = Modifier.height(4.dp))
 
-            Text("Pitch: ${pitch.toInt()}°")
+            Text("Pitch: ${transform.pitch.toInt()}°")
             Slider(
-                value = pitch,
-                onValueChange = onPitchChange,
-                valueRange = 0f..360f
+                value = transform.pitch,
+                onValueChange = { onTransformChange(transform.copy(pitch = it)) },
+                valueRange = RotationRange
             )
 
-            Text("Yaw: ${yaw.toInt()}°")
+            Text("Yaw: ${transform.yaw.toInt()}°")
             Slider(
-                value = yaw,
-                onValueChange = onYawChange,
-                valueRange = 0f..360f
+                value = transform.yaw,
+                onValueChange = { onTransformChange(transform.copy(yaw = it)) },
+                valueRange = RotationRange
             )
-            Text("Roll: ${roll.toInt()}°")
+
+            Text("Roll: ${transform.roll.toInt()}°")
             Slider(
-                value = roll,
-                onValueChange = onRollChange,
-                valueRange = 0f..360f
+                value = transform.roll,
+                onValueChange = { onTransformChange(transform.copy(roll = it)) },
+                valueRange = RotationRange
             )
         }
     }

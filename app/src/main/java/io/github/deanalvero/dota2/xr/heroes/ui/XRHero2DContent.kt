@@ -1,12 +1,10 @@
 package io.github.deanalvero.dota2.xr.heroes.ui
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -22,10 +20,9 @@ import io.github.deanalvero.dota2.xr.heroes.ui.hero.HistoryContent
 import io.github.deanalvero.dota2.xr.heroes.ui.hero.MainContent
 import io.github.deanalvero.dota2.xr.heroes.ui.hero.TitleContent
 
-@SuppressLint("RestrictedApi")
 @Composable
 fun XRHero2DContent(hero: Hero, modifier: Modifier = Modifier, onRequestFullSpaceMode: () -> Unit) {
-    var selectedAbility by remember {
+    var selectedAbility by remember(hero) {
         mutableStateOf(hero.abilities.first())
     }
 

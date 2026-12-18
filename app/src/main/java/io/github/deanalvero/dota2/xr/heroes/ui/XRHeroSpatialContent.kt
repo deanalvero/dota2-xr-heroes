@@ -1,6 +1,5 @@
 package io.github.deanalvero.dota2.xr.heroes.ui
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,40 +12,41 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.xr.compose.spatial.EdgeOffset
 import androidx.xr.compose.spatial.Orbiter
-import androidx.xr.compose.spatial.OrbiterEdge
+import androidx.xr.compose.spatial.OrbiterDefaults
+import androidx.xr.compose.spatial.OrbiterPosition
 import androidx.xr.compose.subspace.SpatialColumn
 import androidx.xr.compose.subspace.SpatialPanel
 import androidx.xr.compose.subspace.SpatialRow
+import androidx.xr.compose.subspace.SubspaceComposable
 import androidx.xr.compose.subspace.layout.SpatialRoundedCornerShape
 import androidx.xr.compose.subspace.layout.SubspaceModifier
 import androidx.xr.compose.subspace.layout.height
 import androidx.xr.compose.subspace.layout.movable
 import androidx.xr.compose.subspace.layout.width
+import androidx.xr.compose.unit.DpVolumeOffset
 import io.github.deanalvero.dota2.xr.heroes.data.model.Hero
 import io.github.deanalvero.dota2.xr.heroes.ui.hero.AbilityIconsContent
 import io.github.deanalvero.dota2.xr.heroes.ui.hero.HeroModelContent
-import io.github.deanalvero.dota2.xr.heroes.ui.hero.HeroModelControlsContent
-import io.github.deanalvero.dota2.xr.heroes.ui.hero.HeroModelRendererContent
 import io.github.deanalvero.dota2.xr.heroes.ui.hero.HistoryContent
 import io.github.deanalvero.dota2.xr.heroes.ui.hero.MainContent
 import io.github.deanalvero.dota2.xr.heroes.ui.hero.TitleContent
 
-@SuppressLint("RestrictedApi")
 @Composable
+@SubspaceComposable
 fun XRHeroSpatialContent(hero: Hero, onRequestHomeSpaceMode: () -> Unit) {
-    var selectedAbility by remember {
+    var selectedAbility by remember(hero) {
         mutableStateOf(hero.abilities.first())
     }
 
     Orbiter(
-        position = OrbiterEdge.Top,
-        offset = EdgeOffset.inner(offset = 20.dp),
-        alignment = Alignment.End,
+        position = OrbiterPosition.TopEnd(
+            horizontalEdgeAlignment = OrbiterPosition.EdgeAlignment.Inside,
+            verticalEdgeAlignment = OrbiterPosition.EdgeAlignment.Inside,
+            offset = DpVolumeOffset(x = 0.dp, y = (-20).dp, z = OrbiterDefaults.Elevation),
+        ),
         shape = SpatialRoundedCornerShape(CornerSize(28.dp))
     ) {
         HomeSpaceModeIconButton(
@@ -101,9 +101,7 @@ fun XRHeroSpatialContent(hero: Hero, onRequestHomeSpaceMode: () -> Unit) {
                     )
                 }
 
-                Orbiter(
-                    position = OrbiterEdge.Bottom,
-                ) {
+                Orbiter(position = OrbiterPosition.BottomCenter()) {
                     AbilityIconsContent(
                         abilities = hero.abilities,
                         selectedAbility = selectedAbility,
